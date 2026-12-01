@@ -233,7 +233,7 @@ export default function CompetitionDetail() {
           <div>
             <p className="mb-2 text-[9px] font-bold tracking-[.18em] text-emerald-300">{competition.region} · {competition.country}</p>
             <h1 className="text-2xl font-medium leading-tight tracking-tight sm:text-4xl">{competition.name}</h1>
-            <p className="mt-2 text-[10px] text-gray-500">Season overview · Live API data</p>
+            <p className="mt-2 text-[10px] text-gray-500">Season overview</p>
           </div>
         </div>
         <span className="self-start border border-amber-300/30 px-3 py-1.5 text-[9px] font-semibold tracking-[.14em] text-amber-200 sm:self-center">
@@ -316,7 +316,7 @@ export default function CompetitionDetail() {
                 <>
                   <div className="mb-3 flex items-center gap-2 text-[10px] text-gray-400">
                     <CalendarDays size={13} className="text-amber-300" />
-                    {scheduleTitle} · Live API data
+                    {scheduleTitle}
                   </div>
                   <div className="flex flex-col gap-2">
                     {filteredSchedule.map((match, index) => {

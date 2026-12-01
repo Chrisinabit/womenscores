@@ -494,7 +494,7 @@ export default function MatchCentreDrawer({ match, onClose }: { match: Match | n
               {detail.referee && <span className="inline-flex items-center gap-1.5"><UserRound size={12} />{detail.referee}</span>}
             </div>
             <p id="match-centre-title" className="mt-2 text-center text-[9px] font-semibold uppercase tracking-[.16em] text-amber-200/60">
-              Match centre · live data
+              Match centre
             </p>
           </div>
         </div>

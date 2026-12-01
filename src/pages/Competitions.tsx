@@ -86,7 +86,7 @@ export default function Competitions() {
             <div className="mt-1 flex items-start justify-between gap-3">
               <div>
                 <h2 className="text-base font-medium">{competition.name}</h2>
-                <p className="mt-2 text-xs leading-5 text-gray-400">{competition.country} · Live API data</p>
+                <p className="mt-2 text-xs leading-5 text-gray-400">{competition.country}</p>
               </div>
               <ArrowUpRight size={16} className="mt-1 shrink-0 text-amber-300 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </div>

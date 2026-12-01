@@ -109,7 +109,7 @@ export default function LeagueLeaders({
   return (
     <div>
       <div className="mb-4 flex items-center justify-between gap-3">
-        <p className="text-[10px] text-emerald-50/45">Player rankings · live data</p>
+        <p className="text-[10px] text-emerald-50/45">Player rankings</p>
         <span className="inline-flex items-center gap-1.5 text-[9px] text-amber-200/65">
           <Sparkles size={12} />Season leaders
         </span>
