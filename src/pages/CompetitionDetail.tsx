@@ -455,7 +455,9 @@ export default function CompetitionDetail() {
                       ? 'Choose another date to see this competition’s fixtures.'
                       : selectedTeam
                       ? 'There are no matching matches in the current data window.'
-                      : `The backend has no ${activeTab === 'results' ? 'finished matches' : 'scheduled matches'} for this league yet.`}
+                      : activeTab === 'results'
+                        ? 'No recent results are available for this competition yet.'
+                        : 'No fixtures are available for this competition yet.'}
                   </p>
                 </div>
               )}
