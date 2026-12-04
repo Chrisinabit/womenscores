@@ -38,6 +38,18 @@ function formatFixtureTime(value: string | null) {
     : new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit' }).format(date)
 }
 
+function getFixtureDateKey(value: string | null) {
+  if (!value) return null
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return null
+
+  return [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, '0'),
+    String(date.getDate()).padStart(2, '0'),
+  ].join('-')
+}
+
 function toMatchCentreMatch(match: ApiMatch): Match {
   const status = match.status.toLowerCase()
   const isLive = status === 'live'
@@ -92,6 +104,7 @@ export default function CompetitionDetail() {
 
   const [activeTab, setActiveTab] = useState<DetailTab>(() => selectedTeamFilter ? 'fixtures' : 'standings')
   const [matches, setMatches] = useState<ApiMatch[]>([])
+  const [selectedFixtureDate, setSelectedFixtureDate] = useState<string | null>(null)
   const [standings, setStandings] = useState<StandingRow[]>([])
   const [leaders, setLeaders] = useState<ApiLeagueLeaders | null>(null)
   const [leadersLoading, setLeadersLoading] = useState(false)
@@ -104,7 +117,12 @@ export default function CompetitionDetail() {
 
   useEffect(() => {
     if (selectedTeamFilter) setActiveTab('fixtures')
+    setSelectedFixtureDate(null)
   }, [selectedTeamFilter])
+
+  useEffect(() => {
+    setSelectedFixtureDate(null)
+  }, [competitionSlug])
 
   useEffect(() => {
     if (!competitionSlug) return
@@ -217,6 +235,20 @@ export default function CompetitionDetail() {
   const filteredSchedule = selectedTeam
     ? schedule.filter(selectedTeamMatch)
     : schedule
+  const fixtureDateKeys = activeTab === 'fixtures'
+    ? Array.from(new Set(filteredSchedule.map((match) => getFixtureDateKey(match.kickoffAt || match.matchTime) || 'tbc')))
+      .sort((left, right) => {
+        if (left === 'tbc') return 1
+        if (right === 'tbc') return -1
+        return left.localeCompare(right)
+      })
+    : []
+  const activeFixtureDate = selectedFixtureDate || fixtureDateKeys[0] || null
+  const visibleSchedule = activeTab === 'fixtures'
+    ? filteredSchedule.filter(
+      (match) => (getFixtureDateKey(match.kickoffAt || match.matchTime) || 'tbc') === activeFixtureDate,
+    )
+    : filteredSchedule
 
   return (
     <>
@@ -312,14 +344,50 @@ export default function CompetitionDetail() {
                   </button>
                 </div>
               )}
-              {filteredSchedule.length > 0 ? (
+              {activeTab === 'fixtures' && filteredSchedule.length > 0 && (
+                <div className="mb-4 flex flex-wrap items-center gap-3">
+                  <label className="flex items-center gap-3 text-[10px] text-gray-400">
+                    <span className="shrink-0 uppercase tracking-[.12em]">Date</span>
+                    <input
+                      type="date"
+                      aria-label="Choose fixture date"
+                      value={activeFixtureDate && activeFixtureDate !== 'tbc' ? activeFixtureDate : ''}
+                      onChange={(event) => setSelectedFixtureDate(event.target.value || null)}
+                      style={{ colorScheme: 'dark' }}
+                      className="border border-emerald-400/20 bg-[#08281f] px-3 py-2 text-xs text-white outline-none transition-colors focus:border-amber-300 [&::-webkit-calendar-picker-indicator]:h-5 [&::-webkit-calendar-picker-indicator]:w-5 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-100"
+                    />
+                  </label>
+                  {fixtureDateKeys.includes('tbc') && (
+                    <button
+                      type="button"
+                      aria-pressed={activeFixtureDate === 'tbc'}
+                      onClick={() => setSelectedFixtureDate(activeFixtureDate === 'tbc' ? null : 'tbc')}
+                      className={`border px-3 py-2 text-[10px] transition-colors ${
+                        activeFixtureDate === 'tbc'
+                          ? 'border-amber-300 bg-amber-300/10 text-amber-200'
+                          : 'border-emerald-400/15 text-gray-400 hover:border-emerald-300/40 hover:text-white'
+                      }`}
+                    >
+                      Date TBC
+                    </button>
+                  )}
+                  {activeFixtureDate && activeFixtureDate !== 'tbc' && fixtureDateKeys.includes(activeFixtureDate) && (
+                    <span className="text-[10px] text-gray-500">
+                      {filteredSchedule.filter(
+                        (match) => getFixtureDateKey(match.kickoffAt || match.matchTime) === activeFixtureDate,
+                      ).length} fixtures
+                    </span>
+                  )}
+                </div>
+              )}
+              {visibleSchedule.length > 0 ? (
                 <>
                   <div className="mb-3 flex items-center gap-2 text-[10px] text-gray-400">
                     <CalendarDays size={13} className="text-amber-300" />
                     {scheduleTitle}
                   </div>
                   <div className="flex flex-col gap-2">
-                    {filteredSchedule.map((match, index) => {
+                    {visibleSchedule.map((match, index) => {
                       const scorerEntries = [
                         ...(match.scorers?.home || []).map((scorer) => ({
                           team: match.homeTeam.shortName || match.homeTeam.name,
@@ -376,12 +444,16 @@ export default function CompetitionDetail() {
                 <div className="border border-emerald-400/15 bg-[#08281f]/70 px-5 py-10 text-center">
                   <CalendarDays size={22} className="mx-auto text-amber-300" />
                   <h2 className="mt-3 text-sm font-medium text-white">
-                    {selectedTeam
+                    {activeTab === 'fixtures' && filteredSchedule.length > 0
+                      ? 'No fixtures on this date'
+                      : selectedTeam
                       ? `No ${activeTab === 'results' ? 'recent results' : 'upcoming fixtures'} for ${selectedTeam.name}`
                       : activeTab === 'results' ? 'No recent results available' : 'No upcoming fixtures available'}
                   </h2>
                   <p className="mx-auto mt-2 max-w-md text-xs leading-5 text-gray-400">
-                    {selectedTeam
+                    {activeTab === 'fixtures' && filteredSchedule.length > 0
+                      ? 'Choose another date to see this competition’s fixtures.'
+                      : selectedTeam
                       ? 'There are no matching matches in the current data window.'
                       : `The backend has no ${activeTab === 'results' ? 'finished matches' : 'scheduled matches'} for this league yet.`}
                   </p>

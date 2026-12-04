@@ -3,6 +3,7 @@ import { Link, NavLink, Navigate, Route, Routes } from 'react-router-dom'
 import HeaderQuickSearch from './components/HeaderQuickSearch'
 import About from './pages/About'
 import Advertise from './pages/Advertise'
+import Article from './pages/Article'
 import Competitions from './pages/Competitions'
 import CompetitionDetail from './pages/CompetitionDetail'
 import Home from './pages/Home'
@@ -87,6 +88,7 @@ export default function App() {
         <Route path="/competitions" element={<Competitions />} />
         <Route path="/competitions/:slug" element={<CompetitionDetail />} />
         <Route path="/news" element={<News />} />
+        <Route path="/news/:slug" element={<Article />} />
         <Route path="/about" element={<About />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms" element={<Terms />} />

@@ -7,6 +7,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:prerender": "vite build && npm run prerender",
+    "prerender": "vite build --ssr scripts/prerender-entry.tsx --outDir .prerender --emptyOutDir && node scripts/prerender.mjs",
     "start": "vite preview"
   },
   "dependencies": {

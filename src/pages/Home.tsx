@@ -35,6 +35,19 @@ function formatKickoff(value: string | null) {
   }
 }
 
+function getFixtureDateKey(match: Match) {
+  if (!match.kickoffAt) return null
+
+  const kickoff = new Date(match.kickoffAt)
+  if (Number.isNaN(kickoff.getTime())) return null
+
+  return [
+    kickoff.getFullYear(),
+    String(kickoff.getMonth() + 1).padStart(2, '0'),
+    String(kickoff.getDate()).padStart(2, '0'),
+  ].join('-')
+}
+
 function toMatch(match: ApiMatch): Match {
   const status = match.status.toLowerCase()
   const isLive = status === 'live'
@@ -119,6 +132,8 @@ export default function Home() {
   const [activeTab, setActiveTab] = useState<'live' | 'upcoming'>('live')
   const [matches, setMatches] = useState<Match[]>([])
   const [leagues, setLeagues] = useState<ApiLeague[]>([])
+  const [selectedLeagueName, setSelectedLeagueName] = useState('all')
+  const [selectedDateKey, setSelectedDateKey] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [selectedMatch, setSelectedMatch] = useState<Match | null>(null)
@@ -181,7 +196,23 @@ export default function Home() {
   const upcomingMatches = matches.filter(
     (match) => !match.isLive && !match.isFinished && !match.isPostponed,
   )
-  const visibleMatches = activeTab === 'live' ? liveMatches : upcomingMatches
+  const availableLeagues = Array.from(new Set(upcomingMatches.map((match) => match.league)))
+    .sort((left, right) => left.localeCompare(right))
+  const selectedLeague = availableLeagues.includes(selectedLeagueName) ? selectedLeagueName : 'all'
+  const leagueMatches = selectedLeague === 'all'
+    ? upcomingMatches
+    : upcomingMatches.filter((match) => match.league === selectedLeague)
+  const fixtureDates = Array.from(new Set(leagueMatches.map((match) => getFixtureDateKey(match) || 'tbc')))
+    .sort((left, right) => {
+      if (left === 'tbc') return 1
+      if (right === 'tbc') return -1
+      return left.localeCompare(right)
+    })
+  const activeDateKey = selectedDateKey || fixtureDates[0] || null
+  const filteredUpcomingMatches = leagueMatches.filter(
+    (match) => (getFixtureDateKey(match) || 'tbc') === activeDateKey,
+  )
+  const visibleMatches = activeTab === 'live' ? liveMatches : filteredUpcomingMatches
   const linkedLeagues = getLinkedLeagues(leagues)
 
   return (
@@ -224,11 +255,68 @@ export default function Home() {
               Could not load scores: {loadError}
             </p>
           )}
+          {activeTab === 'upcoming' && !loading && upcomingMatches.length > 0 && (
+            <div className="mt-4 space-y-3">
+              <label className="flex items-center justify-between gap-3 text-[10px] text-gray-400 sm:justify-start">
+                <span className="shrink-0 uppercase tracking-[.12em]">League</span>
+                <select
+                  aria-label="Filter upcoming fixtures by league"
+                  value={selectedLeague}
+                  onChange={(event) => {
+                    setSelectedLeagueName(event.target.value)
+                    setSelectedDateKey(null)
+                  }}
+                  className="min-w-0 flex-1 border border-emerald-400/20 bg-[#08281f] px-3 py-2 text-xs text-white outline-none transition-colors focus:border-amber-300 sm:max-w-xs"
+                >
+                  <option value="all">All leagues</option>
+                  {availableLeagues.map((league) => (
+                    <option key={league} value={league}>{league}</option>
+                  ))}
+                </select>
+              </label>
+              <div className="flex flex-wrap items-center gap-3">
+                <label className="flex items-center gap-3 text-[10px] text-gray-400">
+                  <span className="shrink-0 uppercase tracking-[.12em]">Date</span>
+                  <input
+                    type="date"
+                    aria-label="Choose fixture date"
+                    value={activeDateKey && activeDateKey !== 'tbc' ? activeDateKey : ''}
+                    onChange={(event) => setSelectedDateKey(event.target.value || null)}
+                    style={{ colorScheme: 'dark' }}
+                    className="border border-emerald-400/20 bg-[#08281f] px-3 py-2 text-xs text-white outline-none transition-colors focus:border-amber-300 [&::-webkit-calendar-picker-indicator]:h-5 [&::-webkit-calendar-picker-indicator]:w-5 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-100"
+                  />
+                </label>
+                {fixtureDates.includes('tbc') && (
+                  <button
+                    type="button"
+                    aria-pressed={activeDateKey === 'tbc'}
+                    onClick={() => setSelectedDateKey(activeDateKey === 'tbc' ? null : 'tbc')}
+                    className={`border px-3 py-2 text-[10px] transition-colors ${
+                      activeDateKey === 'tbc'
+                        ? 'border-amber-300 bg-amber-300/10 text-amber-200'
+                        : 'border-emerald-400/15 text-gray-400 hover:border-emerald-300/40 hover:text-white'
+                    }`}
+                  >
+                    Date TBC
+                  </button>
+                )}
+                {activeDateKey && activeDateKey !== 'tbc' && fixtureDates.includes(activeDateKey) && (
+                  <span className="text-[10px] text-gray-500">
+                    {leagueMatches.filter((match) => getFixtureDateKey(match) === activeDateKey).length} fixtures
+                  </span>
+                )}
+              </div>
+            </div>
+          )}
           {loading ? (
             <p className="mt-4 border border-emerald-400/15 px-4 py-8 text-center text-xs text-gray-400">Loading matches…</p>
           ) : !loadError && visibleMatches.length === 0 ? (
             <p className="mt-4 border border-emerald-400/15 px-4 py-8 text-center text-xs text-gray-400">
-              No {activeTab === 'live' ? 'live matches' : 'upcoming fixtures'} are available from the API right now.
+              {activeTab === 'live'
+                ? 'No live matches are available from the API right now.'
+                : upcomingMatches.length === 0
+                  ? 'No upcoming fixtures are available from the API right now.'
+                  : 'No upcoming fixtures on this date. Choose another date or league.'}
             </p>
           ) : (
             <div className="mt-4 flex flex-col gap-2.5">
