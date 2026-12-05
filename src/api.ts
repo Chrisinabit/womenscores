@@ -301,14 +301,6 @@ export function getCompetitionForLeague(
   ) {
     return competitions.find((competition) => competition.slug === 'wsl')
   }
-  if (
-    league.country.toLowerCase() === 'italy'
-    && name.includes('serie a')
-    && (name.includes('women') || name.includes('femminile'))
-    && !name.includes('cup')
-  ) {
-    return competitions.find((competition) => competition.slug === 'serie-a-women')
-  }
   if (name.includes('liga f')) {
     return competitions.find((competition) => competition.slug === 'liga-f')
   }

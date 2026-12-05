@@ -1,11 +1,12 @@
 import { useMemo } from 'react'
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowUpRight, CalendarDays, Clock, PenLine } from 'lucide-react'
 import { articleJsonLd, formatArticleDate, getArticle, readingMinutes, type ArticleBlock } from '../data/articles'
 import { brandName, contactEmail } from '../data/site'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 import useRobots from '../hooks/useRobots'
 import useStructuredData from '../hooks/useStructuredData'
+import NotFound from './NotFound'
 
 // Copy supports one inline convention: [label](/internal-path) or [label](https://…).
 // Anything else — including the [bracketed] fill-in slots in a draft — renders as text.
@@ -93,7 +94,7 @@ export default function Article() {
 
   useStructuredData('article-jsonld', jsonLd)
 
-  if (!article) return <Navigate to="/news" replace />
+  if (!article) return <NotFound />
 
   return (
     <main className="mx-auto min-h-[calc(100vh-150px)] max-w-6xl px-5 pb-16 pt-12 sm:px-[5vw] sm:pt-16 lg:px-0">

@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react'
-import { Link, NavLink, Navigate, Route, Routes } from 'react-router-dom'
+import { Link, NavLink, Route, Routes } from 'react-router-dom'
 import HeaderQuickSearch from './components/HeaderQuickSearch'
 import About from './pages/About'
 import Advertise from './pages/Advertise'
@@ -8,6 +8,7 @@ import Competitions from './pages/Competitions'
 import CompetitionDetail from './pages/CompetitionDetail'
 import Home from './pages/Home'
 import News from './pages/News'
+import NotFound from './pages/NotFound'
 import PrivacyPolicy from './pages/PrivacyPolicy'
 import Terms from './pages/Terms'
 import { brandName, policyRoutes } from './data/site'
@@ -93,7 +94,7 @@ export default function App() {
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="/advertise" element={<Advertise />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
     </div>

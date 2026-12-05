@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowLeft, CalendarDays, Trophy } from 'lucide-react'
-import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { getCompetitionForLeague, getLeagueLeaders, getLeagues, getMatches, getStandings, type ApiLeagueLeaders, type ApiMatch } from '../api'
 import LeagueTable from '../components/LeagueTable'
 import LeagueLeaders from '../components/LeagueLeaders'
@@ -8,6 +8,7 @@ import MatchCentreDrawer from '../components/MatchCentreDrawer'
 import type { Match } from '../components/LiveMatchCard'
 import { competitionDirectory, type StandingRow } from '../data/competitions'
 import useDocumentTitle from '../hooks/useDocumentTitle'
+import NotFound from './NotFound'
 
 type DetailTab = 'standings' | 'fixtures' | 'results' | 'leaders'
 
@@ -193,7 +194,7 @@ export default function CompetitionDetail() {
     return () => controller.abort()
   }, [competitionSlug])
 
-  if (!competition) return <Navigate to="/competitions" replace />
+  if (!competition) return <NotFound />
 
   const kickoffTime = (match: ApiMatch) => {
     const value = match.kickoffAt || match.matchTime
