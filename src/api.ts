@@ -1,8 +1,25 @@
 import type { Competition, FormResult, StandingRow } from './data/competitions'
-import { brandName } from './data/site'
 
 const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000')
   .replace(/\/+$/, '')
+const defaultUnavailableMessage = 'This information is temporarily unavailable. Please try again shortly.'
+const potmUnavailableMessage = 'Player of the Match voting is temporarily unavailable. Please try again shortly.'
+const potmPublicErrors: Record<string, string> = {
+  'match id must be a positive integer': 'This match could not be found. Please refresh and try again.',
+  'x-voter-token must be a 64-character hexadecimal token': 'Your voting session is invalid. Please refresh and try again.',
+  'playerId must be a positive integer': 'Please select a player from the list and try again.',
+  'A valid x-voter-token header is required': 'Your voting session could not be started. Please refresh and try again.',
+  'Match not found': 'This match could not be found. Please refresh and try again.',
+  'Player of the Match voting is available after full time': 'Player of the Match voting is available after full time.',
+  'That player is not available as a candidate for this match': 'That player is no longer available as a candidate. Please refresh and try again.',
+  'You have already voted for this match': 'You have already voted for this match.',
+  'Too many voting attempts. Try again later.': 'Too many voting attempts. Please try again later.',
+}
+
+type RequestErrorOptions = {
+  fallbackErrorMessage?: string
+  publicErrorMessages?: Record<string, string>
+}
 
 export type ApiLeague = {
   id: number
@@ -106,6 +123,27 @@ export type ApiMatchVote = {
   away_votes: number
 }
 
+export type ApiPotmCandidate = {
+  playerId: number
+  name: string
+  teamId: number | null
+  teamName: string
+  isScorer: boolean
+  isAssister: boolean
+  votes: number
+  percentage: number
+  hasMyVote: boolean
+}
+
+export type ApiPotmSummary = {
+  matchId: number
+  totalVotes: number
+  candidates: ApiPotmCandidate[]
+  leader: ApiPotmCandidate | null
+  leaders: ApiPotmCandidate[]
+  myVotePlayerId: number | null
+}
+
 export type ApiLeagueLeader = {
   rank: number
   playerId: number
@@ -185,6 +223,7 @@ type ApiStanding = {
 async function requestJson<T>(
   path: string,
   init: RequestInit = {},
+  errorOptions: RequestErrorOptions = {},
 ): Promise<T> {
   let response: Response
 
@@ -195,16 +234,29 @@ async function requestJson<T>(
       throw error
     }
 
-    throw new Error(`Could not connect to the ${brandName} API at ${apiBaseUrl}`)
+    if (errorOptions.fallbackErrorMessage) {
+      throw new Error(errorOptions.fallbackErrorMessage)
+    }
+
+    throw new Error(defaultUnavailableMessage)
   }
 
   if (!response.ok) {
-    let message = `API request failed with status ${response.status}`
+    let message = errorOptions.fallbackErrorMessage || defaultUnavailableMessage
     try {
-      const body = await response.json() as { error?: string; details?: string }
-      message = body.details || body.error || message
+      const body = await response.json() as { error?: unknown }
+      if (errorOptions.fallbackErrorMessage) {
+        const serverMessage = typeof body.error === 'string' ? body.error : ''
+        message = errorOptions.publicErrorMessages?.[serverMessage]
+          || errorOptions.fallbackErrorMessage
+      } else {
+        const serverMessage = typeof body.error === 'string' ? body.error : ''
+        if (serverMessage && serverMessage !== 'Internal server error') message = serverMessage
+      }
     } catch {
-      // Keep the HTTP status message when the server does not return JSON.
+      if (errorOptions.fallbackErrorMessage) {
+        message = errorOptions.fallbackErrorMessage
+      }
     }
     throw new Error(message)
   }
@@ -224,6 +276,12 @@ export function getMatches(signal?: AbortSignal) {
   return getJson<ApiMatch[]>('/api/matches', signal)
 }
 
+export function getCalendarFeedUrl(leagueId: number, teamId?: number) {
+  const params = new URLSearchParams({ leagueId: String(leagueId) })
+  if (teamId) params.set('teamId', String(teamId))
+  return `${apiBaseUrl}/api/calendar?${params}`
+}
+
 export function getMatchDetail(matchId: number, signal?: AbortSignal) {
   return getJson<ApiMatchDetail>(`/api/matches/${matchId}`, signal)
 }
@@ -233,6 +291,30 @@ export function voteForMatch(matchId: number, choice: 'home' | 'draw' | 'away') 
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ choice }),
+  })
+}
+
+export function getPotmVotes(matchId: number, voterToken: string, signal?: AbortSignal) {
+  return requestJson<ApiPotmSummary>(`/api/matches/${matchId}/potm`, {
+    signal,
+    headers: { 'X-Voter-Token': voterToken },
+  }, {
+    fallbackErrorMessage: potmUnavailableMessage,
+    publicErrorMessages: potmPublicErrors,
+  })
+}
+
+export function voteForPotm(matchId: number, playerId: number, voterToken: string) {
+  return requestJson<ApiPotmSummary>(`/api/matches/${matchId}/potm`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Voter-Token': voterToken,
+    },
+    body: JSON.stringify({ playerId }),
+  }, {
+    fallbackErrorMessage: potmUnavailableMessage,
+    publicErrorMessages: potmPublicErrors,
   })
 }
 

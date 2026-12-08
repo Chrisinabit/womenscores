@@ -11,6 +11,7 @@ import News from './pages/News'
 import NotFound from './pages/NotFound'
 import PrivacyPolicy from './pages/PrivacyPolicy'
 import Terms from './pages/Terms'
+import { whatsappChannelUrl } from './config/community'
 import { brandName, policyRoutes } from './data/site'
 
 const navigation = [
@@ -70,6 +71,17 @@ function Footer() {
           <span className="hidden sm:inline">For the game. By the game.</span>
           <span>© 2026 {brandName}</span>
         </div>
+      </div>
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-y border-emerald-100/10 py-3">
+        <span className="text-[10px] text-gray-400">Matchday news, without the noise.</span>
+        <a
+          href={whatsappChannelUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-2 text-[10px] font-medium text-emerald-200 transition-colors hover:text-amber-300"
+        >
+          Follow our WhatsApp Channel <ArrowUpRight size={12} />
+        </a>
       </div>
       <p className="mt-4 max-w-3xl leading-5 text-gray-400">
         {brandName} is independent and unofficial — not affiliated with any league, club or broadcaster. Some links,

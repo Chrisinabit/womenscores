@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowLeftRight, BarChart3, CalendarDays, Clock3, Goal, MapPin, Radio, ShieldAlert, Tv, UserRound, X } from 'lucide-react'
 import type { Match } from './LiveMatchCard'
 import BroadcastLink from './BroadcastLink'
+import PlayerOfTheMatch from './PlayerOfTheMatch'
 import { getMatchDetail, voteForMatch, type ApiMatchDetail, type ApiMatchEvent, type ApiMatchLineup, type ApiMatchPlayer } from '../api'
 
 type DrawerTab = 'summary' | 'lineups' | 'stats'
@@ -49,9 +50,10 @@ function formattedKickoff(value: string | null) {
 }
 
 function formatStatus(detail: MatchDetail) {
-  if (detail.status === 'live') return detail.minute === null ? 'LIVE' : `LIVE · ${detail.minute}'`
-  if (detail.status === 'finished') return 'FULL TIME'
-  if (detail.status === 'postponed') return 'POSTPONED'
+  const status = detail.status.trim().toLowerCase()
+  if (status === 'live') return detail.minute === null ? 'LIVE' : `LIVE · ${detail.minute}'`
+  if (status === 'finished') return 'FULL TIME'
+  if (status === 'postponed') return 'POSTPONED'
   return 'UPCOMING'
 }
 
@@ -393,15 +395,16 @@ export default function MatchCentreDrawer({ match, onClose }: { match: Match | n
         if (!active) return
         setDetail(nextDetail)
         setLoadError(null)
-        if (nextDetail.status === 'live' && intervalId === null) {
+        const status = nextDetail.status.trim().toLowerCase()
+        if (status === 'live' && intervalId === null) {
           intervalId = window.setInterval(() => void refreshDetail(), 15_000)
-        } else if (nextDetail.status !== 'live' && intervalId !== null) {
+        } else if (status !== 'live' && intervalId !== null) {
           window.clearInterval(intervalId)
           intervalId = null
         }
       } catch (error: unknown) {
         if (error instanceof DOMException && error.name === 'AbortError') return
-        setLoadError(error instanceof Error ? error.message : 'Unable to load match details')
+        setLoadError('Match details are temporarily unavailable. Please try again shortly.')
       } finally {
         refreshing = false
         if (active) setLoading(false)
@@ -432,7 +435,10 @@ export default function MatchCentreDrawer({ match, onClose }: { match: Match | n
     }
   }, [match?.matchId])
 
-  const isScored = detail?.status === 'live' || detail?.status === 'finished'
+  const detailStatus = detail?.status.trim().toLowerCase()
+  const isFinished = detailStatus === 'finished' || match?.isFinished === true
+  const isLive = detailStatus === 'live'
+  const isScored = isLive || isFinished
 
   return (
     <dialog
@@ -451,7 +457,7 @@ export default function MatchCentreDrawer({ match, onClose }: { match: Match | n
         <div className="shrink-0 border-b border-emerald-100/10 bg-[radial-gradient(ellipse_at_50%_-15%,rgba(16,185,129,.22),transparent_65%)]">
           <div className="flex items-center justify-between px-5 pt-4 sm:px-7">
             <div className="flex min-w-0 items-center gap-2 text-[10px] font-semibold uppercase tracking-[.14em] text-emerald-200/75">
-              <Radio size={14} className={detail.status === 'live' ? 'text-rose-400' : 'text-amber-300'} />
+              <Radio size={14} className={isLive ? 'text-rose-400' : 'text-amber-300'} />
               <span className="truncate">{detail.competition}</span>
             </div>
             <button type="button" onClick={() => dialogRef.current?.close()} aria-label="Close match centre" className="ml-3 grid size-9 shrink-0 cursor-pointer place-items-center rounded-full border border-emerald-100/10 text-emerald-50/70 transition-colors hover:border-amber-300/50 hover:text-amber-200">
@@ -460,7 +466,7 @@ export default function MatchCentreDrawer({ match, onClose }: { match: Match | n
           </div>
 
           <div className="px-5 pb-3 pt-2 sm:px-7 sm:pb-4">
-            <p className={`mb-2 text-center text-[10px] font-bold tracking-[.14em] ${detail.status === 'live' ? 'text-rose-300' : 'text-emerald-50/55'}`}>
+            <p className={`mb-2 text-center text-[10px] font-bold tracking-[.14em] ${isLive ? 'text-rose-300' : 'text-emerald-50/55'}`}>
               {formatStatus(detail)}
             </p>
             <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-6">
@@ -478,7 +484,7 @@ export default function MatchCentreDrawer({ match, onClose }: { match: Match | n
                   <p className="text-xl font-semibold text-emerald-100/45">VS</p>
                 )}
                 <p className="mt-1 text-[9px] font-semibold uppercase tracking-[.13em] text-amber-200/70">
-                  {detail.status === 'live' ? 'In play' : detail.status === 'finished' ? 'Full time' : detail.status === 'postponed' ? 'Postponed' : 'Matchday'}
+                  {isLive ? 'In play' : isFinished ? 'Full time' : detailStatus === 'postponed' ? 'Postponed' : 'Matchday'}
                 </p>
               </div>
               <div className="flex min-w-0 flex-col items-center gap-1.5 text-center">
@@ -541,7 +547,7 @@ export default function MatchCentreDrawer({ match, onClose }: { match: Match | n
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4 sm:px-7 sm:py-5">
           {loadError && (
             <p role="alert" className="mb-4 border border-rose-400/30 bg-rose-400/5 px-3 py-2 text-[10px] text-rose-200">
-              Match details may be out of date: {loadError}
+              {loadError}
             </p>
           )}
           {activeTab === 'summary' && (
@@ -553,6 +559,14 @@ export default function MatchCentreDrawer({ match, onClose }: { match: Match | n
                 </div>
                 <EventTimeline detail={detail} />
               </section>
+              {isFinished && (
+                <PlayerOfTheMatch
+                  key={detail.match_id}
+                  matchId={detail.match_id}
+                  fixtureTitle={`${detail.teams.home.name} vs ${detail.teams.away.name}`}
+                  competition={detail.competition}
+                />
+              )}
               {(detail.status === 'live' || detail.status === 'scheduled') && (
                 <FanPoll
                   matchId={detail.match_id}
@@ -589,7 +603,7 @@ export default function MatchCentreDrawer({ match, onClose }: { match: Match | n
         </div>
 
         <div className="flex shrink-0 items-center justify-center gap-1.5 border-t border-emerald-100/10 py-3 text-[9px] text-emerald-100/30">
-          <Clock3 size={11} />Match detail data provided by the live API.
+          <Clock3 size={11} />Kick-off times are shown in your local timezone.
         </div>
       </div>
       ) : null)}

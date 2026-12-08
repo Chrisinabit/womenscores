@@ -1,6 +1,7 @@
 import { Clock3, Star, Trophy, Tv } from 'lucide-react'
 import type { ApiGoalScorer, ApiTvStation } from '../api'
 import BroadcastLink from './BroadcastLink'
+import CalendarActions from './CalendarActions'
 
 export type Match = {
   matchId: number
@@ -132,12 +133,26 @@ export default function LiveMatchCard({
         </div>
       )}
 
-      <div className="flex items-center justify-between border-t border-white/5 px-4 py-3 text-[10px] text-gray-500 sm:px-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/5 px-4 py-3 text-[10px] text-gray-500 sm:px-5">
         <span>{match.isLive ? 'Live match centre' : 'Fixture details'}</span>
-        <button type="button" onClick={() => onSelect(match)} className="inline-flex cursor-pointer items-center gap-1.5 transition-colors hover:text-amber-300" aria-label={`Open ${match.home} vs ${match.away} match centre`}>
-          <Star size={13} />
-          <span>Match centre</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-4">
+          {!match.isLive && !match.isFinished && !match.isPostponed && (
+            <CalendarActions
+              match={{
+                matchId: match.matchId,
+                competition: match.league,
+                home: match.home,
+                away: match.away,
+                kickoffAt: match.kickoffAt,
+                tvStations: match.tvStations,
+              }}
+            />
+          )}
+          <button type="button" onClick={() => onSelect(match)} className="inline-flex cursor-pointer items-center gap-1.5 transition-colors hover:text-amber-300" aria-label={`Open ${match.home} vs ${match.away} match centre`}>
+            <Star size={13} />
+            <span>Match centre</span>
+          </button>
+        </div>
       </div>
     </article>
   )

@@ -148,7 +148,7 @@ export default function Home() {
       })
       .catch((error: unknown) => {
         if (error instanceof DOMException && error.name === 'AbortError') return
-        if (active) setLoadError(error instanceof Error ? error.message : 'Unable to load leagues')
+        if (active) setLoadError('Scores are temporarily unavailable. Please try again shortly.')
       })
 
     return () => {
@@ -173,7 +173,7 @@ export default function Home() {
         setLoadError(null)
       } catch (error) {
         if (error instanceof DOMException && error.name === 'AbortError') return
-        if (active) setLoadError(error instanceof Error ? error.message : 'Unable to load football data')
+        if (active) setLoadError('Scores are temporarily unavailable. Please try again shortly.')
       } finally {
         refreshing = false
         if (active) setLoading(false)
@@ -252,7 +252,7 @@ export default function Home() {
           </div>
           {loadError && (
             <p role="alert" className="mt-4 border border-rose-400/30 bg-rose-400/5 px-4 py-3 text-xs text-rose-200">
-              Could not load scores: {loadError}
+              {loadError}
             </p>
           )}
           {activeTab === 'upcoming' && !loading && upcomingMatches.length > 0 && (
@@ -313,9 +313,9 @@ export default function Home() {
           ) : !loadError && visibleMatches.length === 0 ? (
             <p className="mt-4 border border-emerald-400/15 px-4 py-8 text-center text-xs text-gray-400">
               {activeTab === 'live'
-                ? 'No live matches are available from the API right now.'
+                ? 'No live matches right now. Check back during the next match.'
                 : upcomingMatches.length === 0
-                  ? 'No upcoming fixtures are available from the API right now.'
+                  ? 'No upcoming fixtures are listed right now. Please check back soon.'
                   : 'No upcoming fixtures on this date. Choose another date or league.'}
             </p>
           ) : (
@@ -362,7 +362,7 @@ export default function Home() {
               </Link>
             ))}
             {!loading && linkedLeagues.length === 0 && !loadError && (
-              <p className="px-2.5 py-4 text-xs text-gray-500">No leagues are available from the API.</p>
+              <p className="px-2.5 py-4 text-xs text-gray-500">League information is unavailable right now.</p>
             )}
           </div>
           <Link to="/competitions" className="mt-4 inline-flex items-center gap-1 text-[10px] text-emerald-300 transition-colors hover:text-amber-300">

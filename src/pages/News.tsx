@@ -262,7 +262,7 @@ export default function News() {
             <Newspaper size={24} className="mx-auto text-amber-300" />
             <h2 className="mt-3 text-sm font-medium text-white">No news articles available</h2>
             <p className="mx-auto mt-2 max-w-md text-xs leading-5 text-gray-400">
-              The news cache is empty right now. Try again after the backend has synced its RSS feeds.
+              No articles are available right now. Please check back soon.
             </p>
           </div>
         ) : null}

@@ -22,7 +22,7 @@ export default function Competitions() {
       })
       .catch((error: unknown) => {
         if (error instanceof DOMException && error.name === 'AbortError') return
-        setLoadError(error instanceof Error ? error.message : 'Unable to load leagues')
+        setLoadError('Competitions are temporarily unavailable. Please try again shortly.')
       })
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false)
@@ -61,7 +61,7 @@ export default function Competitions() {
       <section className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="Women's football competitions">
         {loadError && (
           <p role="alert" className="border border-rose-400/30 bg-rose-400/5 px-4 py-3 text-xs text-rose-200 sm:col-span-2 lg:col-span-3">
-            Could not load competitions: {loadError}
+            {loadError}
           </p>
         )}
         {loading ? (
@@ -70,7 +70,7 @@ export default function Competitions() {
           </p>
         ) : !loadError && competitions.length === 0 ? (
           <p className="border border-emerald-400/15 px-4 py-8 text-center text-xs text-gray-400 sm:col-span-2 lg:col-span-3">
-            No supported competitions are available from the API.
+            No competitions are available right now.
           </p>
         ) : competitions.map((competition, index) => (
           <Link to={`/competitions/${competition.slug}`} key={competition.slug} className="group flex min-h-48 flex-col border border-emerald-400/15 bg-[#08281f]/75 p-5 transition-colors hover:border-amber-300/40 hover:bg-[#0a3024]">

@@ -6,6 +6,8 @@ import LeagueTable from '../components/LeagueTable'
 import LeagueLeaders from '../components/LeagueLeaders'
 import MatchCentreDrawer from '../components/MatchCentreDrawer'
 import type { Match } from '../components/LiveMatchCard'
+import CalendarActions from '../components/CalendarActions'
+import CalendarFeedSubscribe from '../components/CalendarFeedSubscribe'
 import { competitionDirectory, type StandingRow } from '../data/competitions'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 import NotFound from './NotFound'
@@ -105,6 +107,7 @@ export default function CompetitionDetail() {
 
   const [activeTab, setActiveTab] = useState<DetailTab>(() => selectedTeamFilter ? 'fixtures' : 'standings')
   const [matches, setMatches] = useState<ApiMatch[]>([])
+  const [apiLeagueId, setApiLeagueId] = useState<number | null>(null)
   const [selectedFixtureDate, setSelectedFixtureDate] = useState<string | null>(null)
   const [standings, setStandings] = useState<StandingRow[]>([])
   const [leaders, setLeaders] = useState<ApiLeagueLeaders | null>(null)
@@ -137,6 +140,7 @@ export default function CompetitionDetail() {
     setStandings([])
     setLeaders(null)
     setMatches([])
+    setApiLeagueId(null)
     setLeagueFound(true)
 
     async function loadCompetitionData() {
@@ -149,11 +153,12 @@ export default function CompetitionDetail() {
           .map((item) => ({ item, competition: getCompetitionForLeague(item, competitionDirectory) }))
           .find((item) => item.competition?.slug === competitionSlug)?.item
 
+        setApiLeagueId(league?.id ?? null)
         setMatches(apiMatches.filter((match) => match.league.id === league?.id))
 
         if (!league || !competitionSlug) {
           setLeagueFound(false)
-          setStandingsError('This competition is not currently available from the backend API.')
+          setStandingsError('Competition information is currently unavailable. Please try again later.')
           setLeadersLoading(false)
           return
         }
@@ -167,21 +172,17 @@ export default function CompetitionDetail() {
         if (standingsResult.status === 'fulfilled') {
           setStandings(standingsResult.value)
         } else {
-          setStandingsError(standingsResult.reason instanceof Error
-            ? standingsResult.reason.message
-            : 'Unable to load standings')
+          setStandingsError('Standings are temporarily unavailable. Please try again later.')
         }
 
         if (leadersResult.status === 'fulfilled') {
           setLeaders(leadersResult.value)
         } else {
-          setLeadersError(leadersResult.reason instanceof Error
-            ? leadersResult.reason.message
-            : 'Unable to load league leaders')
+          setLeadersError('Player leaders are temporarily unavailable. Please try again later.')
         }
       } catch (error) {
         if (error instanceof DOMException && error.name === 'AbortError') return
-        setLoadError(error instanceof Error ? error.message : 'Unable to load competition data')
+        setLoadError('Competition details are temporarily unavailable. Please try again shortly.')
       } finally {
         if (!controller.signal.aborted) {
           setLoading(false)
@@ -293,11 +294,11 @@ export default function CompetitionDetail() {
         <div className="pt-5" role="tabpanel">
           {loadError ? (
             <p role="alert" className="border border-rose-400/30 bg-rose-400/5 px-4 py-3 text-xs text-rose-200">
-              Could not load competition data: {loadError}
+              {loadError}
             </p>
           ) : activeTab === 'leaders' && !leagueFound ? (
             <p role="status" className="border border-emerald-400/15 bg-[#08281f]/70 px-5 py-10 text-center text-xs text-gray-400">
-              {standingsError || 'This competition is not currently available from the backend API.'}
+              {standingsError || 'Competition information is currently unavailable. Please try again later.'}
             </p>
           ) : activeTab === 'leaders' ? (
             <LeagueLeaders
@@ -323,7 +324,7 @@ export default function CompetitionDetail() {
               <Trophy size={22} className="mx-auto text-amber-300" />
               <h2 className="mt-3 text-sm font-medium text-white">No standings available</h2>
               <p className="mx-auto mt-2 max-w-md text-xs leading-5 text-gray-400">
-                The backend has no standings data for this league yet.
+                Standings are not available for this competition right now.
               </p>
             </div>
           ) : (
@@ -381,6 +382,15 @@ export default function CompetitionDetail() {
                   )}
                 </div>
               )}
+              {activeTab === 'fixtures' && apiLeagueId && (
+                <div className="mb-4">
+                  <CalendarFeedSubscribe
+                    leagueId={apiLeagueId}
+                    teamId={selectedTeamId}
+                    label={selectedTeam ? `${selectedTeam.name}'s` : competition.name}
+                  />
+                </div>
+              )}
               {visibleSchedule.length > 0 ? (
                 <>
                   <div className="mb-3 flex items-center gap-2 text-[10px] text-gray-400">
@@ -401,42 +411,57 @@ export default function CompetitionDetail() {
                       ].filter(({ scorer }) => scorer.name)
 
                       return (
-                  <button
-                    key={match.matchId}
-                    type="button"
-                    onClick={() => setSelectedMatch(toMatchCentreMatch(match))}
-                    aria-label={`Open match centre: ${match.homeTeam.name} versus ${match.awayTeam.name}`}
-                    className="grid w-full cursor-pointer grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1.5 border border-emerald-400/15 bg-[#08281f]/70 px-4 py-3.5 text-left transition-colors hover:border-emerald-300/30 hover:bg-[#0a3024] focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300 sm:grid-cols-[120px_1fr_auto_100px] sm:gap-3 sm:py-4"
-                  >
-                    <span className="col-start-1 row-start-1 text-[9px] font-medium tracking-wide text-gray-500">
-                      {formatFixtureDate(match.kickoffAt || match.matchTime)}
-                    </span>
-                    <div className="col-span-2 row-start-2 flex min-w-0 items-center gap-2 text-xs font-medium text-white sm:col-span-1 sm:col-start-2 sm:row-start-1">
-                      <span className="min-w-0 truncate">{match.homeTeam.name}</span>
-                      <span className="shrink-0 text-gray-600">vs</span>
-                      <span className="min-w-0 truncate">{match.awayTeam.name}</span>
-                    </div>
-                    <strong className="col-start-2 row-start-1 text-right text-xs tabular-nums text-white sm:col-start-3 sm:row-start-1">
-                      {match.status.toLowerCase() === 'live' || match.status.toLowerCase() === 'finished'
-                        ? `${match.homeScore ?? 0} – ${match.awayScore ?? 0}`
-                        : match.status.toLowerCase() === 'postponed'
-                          ? '—'
-                          : formatFixtureTime(match.kickoffAt || match.matchTime)}
-                    </strong>
-                    <span className="hidden text-right text-[9px] text-gray-500 sm:col-start-4 sm:row-start-1 sm:block">
-                      {match.status.toLowerCase() === 'live'
-                        ? match.minute === null ? 'LIVE' : `LIVE · ${match.minute}'`
-                        : match.status.toUpperCase()}
-                    </span>
-                    {scorerEntries.length > 0 && (
-                      <span className="col-span-2 row-start-3 text-[9px] leading-4 text-gray-400 sm:col-start-2 sm:col-span-2 sm:row-start-2">
-                        Scorers: {scorerEntries.map(({ team, scorer }) => (
-                          `${team}: ${scorer.name}${scorer.minute !== null ? ` ${scorer.minute}${scorer.addedTime ? `+${scorer.addedTime}` : ''}′` : ''}`
-                        )).join(' · ')}
-                      </span>
-                    )}
-                    <span className="sr-only">Fixture {index + 1}</span>
-                  </button>
+                        <div key={match.matchId}>
+                          <button
+                            type="button"
+                            onClick={() => setSelectedMatch(toMatchCentreMatch(match))}
+                            aria-label={`Open match centre: ${match.homeTeam.name} versus ${match.awayTeam.name}`}
+                            className="grid w-full cursor-pointer grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1.5 border border-emerald-400/15 bg-[#08281f]/70 px-4 py-3.5 text-left transition-colors hover:border-emerald-300/30 hover:bg-[#0a3024] focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300 sm:grid-cols-[120px_1fr_auto_100px] sm:gap-3 sm:py-4"
+                          >
+                            <span className="col-start-1 row-start-1 text-[9px] font-medium tracking-wide text-gray-500">
+                              {formatFixtureDate(match.kickoffAt || match.matchTime)}
+                            </span>
+                            <div className="col-span-2 row-start-2 flex min-w-0 items-center gap-2 text-xs font-medium text-white sm:col-span-1 sm:col-start-2 sm:row-start-1">
+                              <span className="min-w-0 truncate">{match.homeTeam.name}</span>
+                              <span className="shrink-0 text-gray-600">vs</span>
+                              <span className="min-w-0 truncate">{match.awayTeam.name}</span>
+                            </div>
+                            <strong className="col-start-2 row-start-1 text-right text-xs tabular-nums text-white sm:col-start-3 sm:row-start-1">
+                              {match.status.toLowerCase() === 'live' || match.status.toLowerCase() === 'finished'
+                                ? `${match.homeScore ?? 0} – ${match.awayScore ?? 0}`
+                                : match.status.toLowerCase() === 'postponed'
+                                  ? '—'
+                                  : formatFixtureTime(match.kickoffAt || match.matchTime)}
+                            </strong>
+                            <span className="hidden text-right text-[9px] text-gray-500 sm:col-start-4 sm:row-start-1 sm:block">
+                              {match.status.toLowerCase() === 'live'
+                                ? match.minute === null ? 'LIVE' : `LIVE · ${match.minute}'`
+                                : match.status.toUpperCase()}
+                            </span>
+                            {scorerEntries.length > 0 && (
+                              <span className="col-span-2 row-start-3 text-[9px] leading-4 text-gray-400 sm:col-start-2 sm:col-span-2 sm:row-start-2">
+                                Scorers: {scorerEntries.map(({ team, scorer }) => (
+                                  `${team}: ${scorer.name}${scorer.minute !== null ? ` ${scorer.minute}${scorer.addedTime ? `+${scorer.addedTime}` : ''}′` : ''}`
+                                )).join(' · ')}
+                              </span>
+                            )}
+                            <span className="sr-only">Fixture {index + 1}</span>
+                          </button>
+                          {activeTab === 'fixtures' && match.status.toLowerCase() === 'scheduled' && (
+                            <div className="border border-t-0 border-emerald-400/15 bg-[#08281f]/60 px-4 py-2.5">
+                              <CalendarActions
+                                match={{
+                                  matchId: match.matchId,
+                                  competition: match.league.name,
+                                  home: match.homeTeam.name,
+                                  away: match.awayTeam.name,
+                                  kickoffAt: match.kickoffAt || match.matchTime,
+                                  tvStations: match.tvStations,
+                                }}
+                              />
+                            </div>
+                          )}
+                        </div>
                       )
                     })}
                   </div>
