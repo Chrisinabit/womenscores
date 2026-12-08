@@ -13,6 +13,7 @@ try {
     '../migrations/006_add_lineup_player_name.sql',
     '../migrations/007_player_season_stats_unique_key.sql',
     '../migrations/008_create_news_articles.sql',
+    '../migrations/009_create_match_potm_votes.sql',
   ]
 
   for (const migrationFile of migrationFiles) {

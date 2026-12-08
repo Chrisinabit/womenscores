@@ -39,9 +39,22 @@ npm run dev
 
 - `GET /api/matches` includes scorer names and minutes grouped by home and away team for match cards and result lists.
 - `GET /api/matches/:id` returns match metadata, events, home/away lineups, statistics, broadcast stations, and poll totals. The `:id` is the local match ID returned by `GET /api/matches`.
+- `GET /api/matches/:id/potm` returns candidates, vote totals, percentages, leaders, and the requesting browser's vote when sent `X-Voter-Token`.
+- `POST /api/matches/:id/potm` accepts `{ "playerId": 123 }` with the same `X-Voter-Token` header. Voting is accepted only after the match is `finished`, and a browser can vote once per match. Tokens are SHA-256 hashed before storage; requests are also rate-limited per token in the running API process.
 - `GET /api/leagues/:id/leaders` returns the current season's top scorers and assist leaders.
 - `GET /api/search?q=<text>` searches synced club and player names.
 - `POST /api/matches/:id/vote` accepts `{ "choice": "home" | "draw" | "away" }` and atomically increments that match's public vote count. Votes are currently anonymous and are not deduplicated.
+
+Migration 009 creates `match_potm_votes` with a unique `(match_id, voter_token_hash)` constraint. Candidates are sourced from that match's lineups and event players/assisters, falling back to current-season players on the two teams when no match-level player data exists. The widget stays hidden if no candidates are available.
+
+## Calendar feeds
+
+- `GET /api/calendar?leagueId=<id>` serves upcoming scheduled fixtures for a competition as `text/calendar; charset=utf-8`.
+- `GET /api/calendar?teamId=<id>` serves upcoming fixtures for a team. Add `leagueId=<id>` to scope the feed to its competition.
+- Feeds include UTC start/end times, stable match UIDs, a 30-minute display reminder, competition, broadcast listings when available, and a link to WomenLiveScores. Fixture data currently does not include matchday/stage information.
+- Competition pages provide a `webcal://` subscription link and a copyable HTTPS feed URL. Each upcoming fixture also offers Google Calendar and `.ics` event actions; downloaded `.ics` events include a 30-minute display reminder.
+
+The frontend WhatsApp Channel link defaults to the current channel URL. Set `VITE_WHATSAPP_CHANNEL_URL` in the frontend build environment to change it. Set `VITE_API_BASE_URL` to the deployed backend origin so the calendar feed links target the API.
 
 Example development request:
 

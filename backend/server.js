@@ -2,7 +2,9 @@ import 'dotenv/config'
 import { timingSafeEqual } from 'node:crypto'
 import express from 'express'
 import cors from 'cors'
+import calendarRouter from './routes/calendar.js'
 import newsRouter from './routes/news.js'
+import potmRouter from './routes/potm.js'
 import pool from './db.js'
 import {
   isSyncInProgress,
@@ -16,7 +18,9 @@ const port = Number(process.env.PORT || 3000)
 
 app.use(cors())
 app.use(express.json())
+app.use('/api/calendar', calendarRouter)
 app.use('/api/news', newsRouter)
+app.use('/api/matches', potmRouter)
 
 function positiveId(value) {
   const id = Number(value)
@@ -576,10 +580,26 @@ app.use((request, response) => {
   response.status(404).json({ error: `Route not found: ${request.method} ${request.path}` })
 })
 
-app.use((error, _request, response, _next) => {
-  console.error('API request failed:', error)
-  const details = process.env.NODE_ENV === 'production' ? undefined : error.message
-  response.status(500).json({ error: 'Internal server error', details })
+app.use((error, request, response, _next) => {
+  const errorDetails = error instanceof Error
+    ? {
+        ...Object.fromEntries(Object.entries(error)),
+        name: error.name,
+        message: error.message,
+        stack: error.stack,
+      }
+    : error
+  console.error('API request failed:', errorDetails)
+
+  const isPotmRequest = /^\/api\/matches\/\d+\/potm$/.test(request.originalUrl.split('?')[0])
+  if (isPotmRequest) {
+    response.status(503).json({
+      error: 'Player of the Match voting is temporarily unavailable. Please try again shortly.',
+    })
+    return
+  }
+
+  response.status(500).json({ error: 'Internal server error' })
 })
 
 app.listen(port, () => {
