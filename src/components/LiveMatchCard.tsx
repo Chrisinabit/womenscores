@@ -61,7 +61,7 @@ export default function LiveMatchCard({
   const visibleStations = stations.slice(0, 3)
 
   return (
-    <article className="group border border-emerald-400/15 border-l-2 border-l-amber-300/80 bg-[#08281f]/85 transition-colors hover:border-emerald-300/40 hover:bg-[#0a3024]">
+    <article className="group min-w-0 border border-emerald-400/15 border-l-2 border-l-amber-300/80 bg-[#08281f]/85 transition-colors hover:border-emerald-300/40 hover:bg-[#0a3024]">
       <button
         type="button"
         className="block w-full cursor-pointer px-4 pt-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300 sm:px-5"

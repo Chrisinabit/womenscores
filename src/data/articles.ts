@@ -46,6 +46,64 @@ export type Article = {
 
 const articles: Article[] = [
   {
+    slug: 'liga-f-matchday-13-round-up',
+    title: 'Real Madrid Hit Eight and Barcelona Cruise in High-Scoring Tuesday Liga F Action',
+    dek: '23 goals across five fixtures, an 8–0 Madrid derby and a 4–1 Catalan derby: everything from Liga F Matchday 13, and what it means for the title race.',
+    kind: 'Round-up',
+    author: 'WomenLiveScores desk',
+    publishedAt: '2026-12-09',
+    competition: { label: 'Liga F', slug: 'liga-f' },
+    body: [
+      {
+        type: 'paragraph',
+        text: 'Tuesday’s Matchday 13 slate in Spain’s Liga F delivered 23 goals across five fixtures, headlined by an emphatic 8–0 Madrid derby victory for Real Madrid Femenino, a comfortable 4–1 Catalan derby win for league leaders FC Barcelona Femení, and a narrow 1–0 triumph for Atlético de Madrid Femenino that keeps the title race tightly contested at the top of the table.',
+      },
+      { type: 'heading', text: 'Tuesday, December 8 — Liga F Matchday 13 results' },
+      {
+        type: 'list',
+        items: [
+          'Real Madrid Femenino 8–0 Madrid CFF — Real Madrid dismantled their local rivals in the highest-scoring home win of the 2026/27 campaign.',
+          'FC Barcelona Femení 4–1 RCD Espanyol Femení — Barcelona extended their lead at the summit with a commanding three-goal derby win.',
+          'FC Badalona Women 3–2 Valencia CF Femenino — Badalona edged a five-goal thriller to claim all three points on home turf.',
+          'Athletic Club Femenino 2–2 Deportivo Alavés Gloriosas — Both sides traded goals in an entertaining four-goal stalemate in Bilbao.',
+          'Atlético de Madrid Femenino 1–0 CD Tenerife Femenino — Atlético grinded out a disciplined clean-sheet victory to stay firmly inside the top three.',
+        ],
+      },
+      { type: 'heading', text: '1. Real Madrid Send a Statement in the Madrid Derby' },
+      {
+        type: 'paragraph',
+        text: 'Real Madrid Femenino produced the standout result of the season so far, overwhelming Madrid CFF 8–0 at the Estadio Alfredo Di Stéfano. The victory—matching the highest-scoring game of the 2026/27 Liga F campaign—moves Real Madrid to 30 points after 13 matches, keeping them four points behind Barcelona in second place.',
+      },
+      { type: 'heading', text: '2. Barcelona Maintain Control at the Top' },
+      {
+        type: 'paragraph',
+        text: 'FC Barcelona Femení responded to title pressure with a clinical 4–1 win over city rivals RCD Espanyol Femení at the Estadi Johan Cruyff. With 11 wins from 13 outings and 52 goals scored already this season, Barcelona remain four points clear at the top of the Liga F standings.',
+      },
+      { type: 'heading', text: '3. Atlético Keep Pace While Badalona Win a Five-Goal Thriller' },
+      {
+        type: 'paragraph',
+        text: 'Atlético de Madrid Femenino ensured the top three all collected maximum points on Tuesday, holding off CD Tenerife Femenino 1–0 to reach 28 points. Elsewhere, FC Badalona Women outlasted Valencia CF Femenino 3–2 in a back-and-forth contest, while Athletic Club Femenino and Deportivo Alavés Gloriosas shared the spoils in a 2–2 draw.',
+      },
+      { type: 'heading', text: 'What’s Next in Liga F (Matchday 14)' },
+      {
+        type: 'paragraph',
+        text: 'Liga F returns quickly this weekend for Matchday 14.',
+      },
+      {
+        type: 'list',
+        items: [
+          'Saturday, December 12: Madrid CFF host FC Badalona Women, Valencia CF Femenino welcome FC Barcelona Femení, and Deportivo Alavés Gloriosas face Real Madrid Femenino.',
+          'Sunday, December 13: Real Sociedad Femenino meet Atlético de Madrid Femenino in one of the weekend’s headline fixtures.',
+        ],
+      },
+      { type: 'heading', text: 'Follow every match live' },
+      {
+        type: 'paragraph',
+        text: 'Follow every Liga F fixture, live score, and Player of the Match vote on [WomenLiveScores](/), or subscribe to your club’s fixture calendar so you never miss kick-off.',
+      },
+    ],
+  },
+  {
     slug: 'breakout-players-2026-27',
     title: 'Six breakout stars of the 2026/27 European season so far',
     dek: 'From a Birmingham City forward chasing the Golden Boot to Barcelona’s leading scorer, six players defining the campaign.',

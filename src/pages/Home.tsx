@@ -221,7 +221,7 @@ export default function Home() {
       <Hero />
 
       <div className="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-[1.55fr_.75fr] lg:gap-16">
-        <section id="live-matches" aria-labelledby="matches-heading" className="scroll-mt-24">
+        <section id="live-matches" aria-labelledby="matches-heading" className="min-w-0 scroll-mt-24">
           <div className="flex items-end justify-between gap-4 border-b border-gray-400/20 pb-4">
             <div>
               <h2 id="matches-heading" className="mb-1 text-xl font-medium tracking-tight">
