@@ -46,6 +46,96 @@ export type Article = {
 
 const articles: Article[] = [
   {
+    slug: 'friday-round-up-december-11',
+    title: 'Arsenal Ruthless at Goodison, Spurs Grab It Early and Bayern Run It to Five',
+    dek: 'A third-minute winner at the other end, a four-goal second-half blitz in Merseyside and a statement night in Munich: Friday’s results, and what each of them changed.',
+    kind: 'Round-up',
+    author: 'WomenLiveScores desk',
+    publishedAt: '2026-12-11',
+    body: [
+      {
+        type: 'paragraph',
+        text: 'Friday’s fixtures spanned two leagues and produced one comfortable evening for the champions-elect and two one-goal stories. Here is every result, and the one thing each of them moved.',
+      },
+      { type: 'heading', text: 'The results' },
+      {
+        type: 'list',
+        items: [
+          'FC Bayern München Women 5–0 Nürnberg Women (Frauen-Bundesliga) — Zadrazil (5), Imade (31), Dallmann (50), Tanikawa (72), Proost (76).',
+          'Tottenham Women 1–0 Charlton Athletic Women (WSL) — Hanson (3).',
+          'Everton Women 1–4 Arsenal Women (WSL) — Kitagawa (65); Hinds (11), Russo (60, 67), Foord (69).',
+        ],
+      },
+      { type: 'heading', text: 'Bayern make it a clinic in Munich' },
+      {
+        type: 'paragraph',
+        text: 'Bayesian’s five-goal win over Nürnberg was never in doubt after Sarah Zadrazil’s fifth-minute opener. Edna Imade doubled the lead before half-time, and second-half goals from Linda Dallmann, Momoko Tanikawa and Sophie Proost completed a routine evening against a Nürnberg side that never found an answer.',
+      },
+      { type: 'heading', text: 'Spurs’ early blow keeps the pressure on' },
+      {
+        type: 'paragraph',
+        text: 'Kirsty Hanson’s third-minute finish was the only goal as Tottenham saw out a tense home win over Charlton. It moves Spurs further clear of the drop and keeps the scrutiny on Charlton, who are still searching for a first league win of the season.',
+      },
+      { type: 'heading', text: 'Arsenal’s second-half blitz turns the game' },
+      {
+        type: 'paragraph',
+        text: 'Taylor Hinds gave Arsenal the lead at Everton just before the quarter-hour mark, and Hikaru Kitagawa pulled one back for the home side after the hour. Alessia Russo restored the two-goal margin within seven minutes — scoring twice in the space of seven second-half minutes — and Caitlin Foord sealed it late. It is the statement response Arsenal’s season has needed after a stuttering start.',
+      },
+      { type: 'heading', text: 'What to watch next' },
+      {
+        type: 'paragraph',
+        text: 'The weekend slate is heavier: Chelsea host London City Lionesses, and Barcelona travel to Valencia in Liga F. Full schedules, kick-off times and where to watch are on our [WSL](/competitions/wsl), [Frauen-Bundesliga](/competitions/frauen-bundesliga) and [Liga F](/competitions/liga-f) pages.',
+      },
+    ],
+  },
+  {
+    slug: 'saturday-round-up-december-12',
+    title: 'Chelsea Crush London City as Barça and Real Madrid Keep the Chase On',
+    dek: 'A five-goal Saturday in the WSL, a Grimm brace in Hoffenheim and late drama in Spain: every result from Matchday 14 across Europe’s top leagues.',
+    kind: 'Round-up',
+    author: 'WomenLiveScores desk',
+    publishedAt: '2026-12-12',
+    competition: { label: 'WSL', slug: 'wsl' },
+    body: [
+      {
+        type: 'paragraph',
+        text: 'Saturday delivered the heavyweights: Chelsea and Barcelona both won big, Real Madrid kept the Liga F chase alive with a third straight win, and Hoffenheim put five past Hamburg. Here is every result, and what each of them changed.',
+      },
+      { type: 'heading', text: 'The results' },
+      {
+        type: 'list',
+        items: [
+          'Chelsea Women 5–1 London City Lionesses Women (WSL) — Thompson (5), Kaptein (19), Carpenter (51), Beever-Jones (84); London City’s consolation came deep into stoppage time.',
+          'Werder Bremen Women 1–2 Eintracht Frankfurt Women (Frauen-Bundesliga) — Mühlhaus (8); Ulbrich (45+4), Hipp (57).',
+          'Hoffenheim Women 5–0 Hamburger SV Women (Frauen-Bundesliga) — Grimm (2, 90+3), Steiner (19), Fölmli (71), Hahn (73).',
+          'Madrid CFF Women 1–1 FC Badalona Women (Liga F) — a fifth-round meeting of in-form sides ended all square in Madrid.',
+          'Valencia Women 1–2 Barcelona Women (Liga F) — Sancho (44); Rosalía (16), Aitana Bonmatí (84).',
+          'Alavés Women 2–3 Real Madrid Women (Liga F) — Sobrón (21), Brima (25); Caicedo (11), del Castillo (63), Cristóbal (85).',
+        ],
+      },
+      { type: 'heading', text: 'Chelsea send a message at the top' },
+      {
+        type: 'paragraph',
+        text: 'Five goals in 84 minutes, with Alyssa Thompson and Wieke Kaptein striking inside twenty minutes and Ellie Carpenter and Aggie Beever-Jones adding insurance after the break. London City pulled one back late, but Chelsea’s lead at the summit now looks the sort that stays.',
+      },
+      { type: 'heading', text: 'Grimm takes the Hoffenheim headline' },
+      {
+        type: 'paragraph',
+        text: 'Janna Grimm scored inside two minutes and again in the third minute of stoppage time to complete her brace, as Hoffenheim recorded a commanding 5–0 win over Hamburg. In Germany’s other fixture, Eintracht Frankfurt came from behind to win at Werder Bremen — Larissa Mühlhaus’s eighth-minute goal had been cancelled out by Michelle Ulbrich’s first-half finish before Jenny Hipp put the visitors ahead.',
+      },
+      { type: 'heading', text: 'Barcelona and Real Madrid keep the Liga F race tight' },
+      {
+        type: 'paragraph',
+        text: 'Aitana Bonmatí’s 84th-minute goal rescued the three points for Barcelona at Valencia, where Paula Sancho had pulled one back for the home side. Rosalía’s opener at the other end had given Barça the lead, and the lead was kept by the finest margin. Elsewhere, Real Madrid won 3–2 at Alavés — Athenea del Castillo and Silvia Cristóbal on the scoresheet — to keep the pressure on the leaders, while Madrid CFF and Badalona shared the spoils 1–1.',
+      },
+      { type: 'heading', text: 'What to watch next' },
+      {
+        type: 'paragraph',
+        text: 'The title race now rests on consistency: every point dropped from here compounds. Follow every fixture, live score and Player of the Match vote on our [WSL](/competitions/wsl), [Frauen-Bundesliga](/competitions/frauen-bundesliga) and [Liga F](/competitions/liga-f) pages.',
+      },
+    ],
+  },
+  {
     slug: 'liga-f-matchday-13-round-up',
     title: 'Real Madrid Hit Eight and Barcelona Cruise in High-Scoring Tuesday Liga F Action',
     dek: '23 goals across five fixtures, an 8–0 Madrid derby and a 4–1 Catalan derby: everything from Liga F Matchday 13, and what it means for the title race.',

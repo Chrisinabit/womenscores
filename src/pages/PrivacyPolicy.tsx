@@ -111,7 +111,7 @@ export default function PrivacyPolicy() {
 
         <LegalSection title="Links to other websites">
           <p>
-            Scores pages link to broadcasters; news cards link to publishers such as BBC Sport and The Guardian. Once
+            Scores pages link to broadcasters, and some outbound links may be affiliate links. Once
             you leave {brandName}, those sites apply their own privacy and cookie policies, which we do not control.
             Please read them before sharing information.
           </p>

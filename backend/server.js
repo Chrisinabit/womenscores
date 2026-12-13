@@ -3,7 +3,6 @@ import { timingSafeEqual } from 'node:crypto'
 import express from 'express'
 import cors from 'cors'
 import calendarRouter from './routes/calendar.js'
-import newsRouter from './routes/news.js'
 import potmRouter from './routes/potm.js'
 import pool from './db.js'
 import {
@@ -11,7 +10,6 @@ import {
   startAdaptiveLiveSyncLoop,
   syncAllFootballData,
 } from './services/footballSync.js'
-import { syncNewsFeeds } from './services/newsSync.js'
 
 const app = express()
 const port = Number(process.env.PORT || 3000)
@@ -19,7 +17,6 @@ const port = Number(process.env.PORT || 3000)
 app.use(cors())
 app.use(express.json())
 app.use('/api/calendar', calendarRouter)
-app.use('/api/news', newsRouter)
 app.use('/api/matches', potmRouter)
 
 function positiveId(value) {
@@ -604,17 +601,6 @@ app.use((error, request, response, _next) => {
 
 app.listen(port, () => {
   console.log(`womenscores API listening on port ${port}`)
-
-  syncNewsFeeds().catch((error) => {
-    console.error('Startup news feed sync failed:', error)
-  })
-
-  setInterval(() => {
-    syncNewsFeeds().catch((error) => {
-      console.error('Scheduled news feed sync failed:', error)
-    })
-  }, 45 * 60_000)
-  console.log('News feed sync scheduled every 45 minutes')
 
   if (process.env.SPORTMONKS_API_TOKEN) {
     syncAllFootballData()

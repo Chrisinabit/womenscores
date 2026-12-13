@@ -11,7 +11,7 @@ const coverage = [
   'UEFA Women’s Champions League',
   'Liga F (Spain)',
   'Frauen-Bundesliga (Germany)',
-  'International tournaments and qualifiers',
+  // 'International tournaments and qualifiers',
 ]
 
 const pillars = [
@@ -68,7 +68,7 @@ export default function About() {
             </ul>
           </LegalSection>
 
-          <LegalSection title="Competitions we cover">
+          <LegalSection title="Competitions we cover for now">
             <p>
               Coverage follows our data provider and grows as competitions are added. It currently includes:
             </p>
@@ -97,10 +97,10 @@ export default function About() {
               the broadcaster before you plan your evening.
             </p>
             <p>
-              <strong>News.</strong> Article headlines and summaries are aggregated from the public RSS feeds of
-              publishers such as BBC Sport and The Guardian. Each card links to the publisher&apos;s own page — we
-              publish no full articles and claim no ownership of that work. Images shown on news cards are served from
-              the publisher&apos;s own image URLs.
+              <strong>News.</strong> Every article in our news section is written by the WomenLiveScores desk.
+              Results, scorers and standings figures are compiled from our data provider and cross-checked
+              before publication; if a match fact turns out to be wrong, the corrected version is posted to
+              the same article.
             </p>
             <p>
               <strong>Advertising and affiliate links.</strong> Some outbound links — including broadcast and shop links

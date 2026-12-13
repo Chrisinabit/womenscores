@@ -191,17 +191,6 @@ export type ApiSearchResults = {
   players: ApiSearchPlayer[]
 }
 
-export type ApiNewsArticle = {
-  id: number
-  guid: string
-  title: string
-  summary: string | null
-  article_url: string
-  image_url: string | null
-  source: string
-  published_at: string
-  created_at: string
-}
 
 type ApiStanding = {
   rank: number
@@ -326,15 +315,6 @@ export function searchApi(query: string, signal?: AbortSignal) {
   return getJson<ApiSearchResults>(`/api/search?q=${encodeURIComponent(query)}`, signal)
 }
 
-export function getNews(
-  limit = 24,
-  source?: string,
-  signal?: AbortSignal,
-) {
-  const params = new URLSearchParams({ limit: String(limit) })
-  if (source) params.set('source', source)
-  return getJson<{ articles: ApiNewsArticle[] }>(`/api/news?${params}`, signal)
-}
 
 export async function getStandings(leagueId: number, signal?: AbortSignal): Promise<StandingRow[]> {
   const rows = await getJson<ApiStanding[]>(`/api/standings/${leagueId}`, signal)
