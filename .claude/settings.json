@@ -4,7 +4,10 @@
       "Bash(npx tsc *)",
       "Bash(echo \"tsc=$?\")",
       "Bash(node -e \"import\\('./backend/server.js'\\).catch\\(e=>{console.error\\(e.message\\);process.exit\\(1\\)}\\)\")",
-      "Bash(echo \"done, exit=$?\")"
+      "Bash(echo \"done, exit=$?\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" https://womenlivescores.com/ads.txt)",
+      "Bash(curl -s https://womenlivescores.com/ads.txt)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" https://womenlivescores.com/)"
     ]
   }
 }

@@ -64,7 +64,7 @@ export default function About() {
               <li><strong>Match statistics</strong> — possession, shots, corners and other in-match numbers.</li>
               <li><strong>League standings</strong> — tables updated as results are confirmed.</li>
               <li><strong>TV and streaming listings</strong> — broadcast and streaming stations per fixture, by country.</li>
-              <li><strong>Aggregated news</strong> — headlines from publishers with links to the original article.</li>
+              {/* <li><strong>Aggregated news</strong> — headlines from publishers with links to the original article.</li> */}
             </ul>
           </LegalSection>
 
