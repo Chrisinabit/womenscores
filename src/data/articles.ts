@@ -48,7 +48,7 @@ const articles: Article[] = [
   {
     slug: 'uwcl-round-up-december-16',
     title: 'Russo Hat-Trick Fires Arsenal to Six, Bayern Stun Barcelona in Munich',
-    dek: 'Alessia Russo scored three as Arsenal won 6–1 at Inter, Bayern beat Barcelona 4–2 with a first-half blitz, and del Castillo’s brace sealed a 6–1 at Roma: every result from Tuesday’s UWCL night.',
+    dek: 'Alessia Russo scored three as Arsenal won 6–1 at Inter, Bayern beat Barcelona 4–2 with a first-half blitz, and del Castillo’s brace sealed a 6–1 at Roma: every result from Tuesday night into Wednesday.',
     kind: 'Round-up',
     author: 'WomenLiveScores desk',
     publishedAt: '2026-12-17',
@@ -56,7 +56,7 @@ const articles: Article[] = [
     body: [
       {
         type: 'paragraph',
-        text: 'Tuesday night’s UEFA Women’s Champions League slate delivered 34 goals across nine fixtures, headlined by a statement night in Bavaria where Bayern München ended Barcelona’s unbeaten start, and a hat-trick from Alessia Russo that turned a trip to Inter into a 6–1 rout. Here is every result, and the story each one told.',
+        text: 'The UEFA Women’s Champions League slate from Tuesday night into Wednesday delivered 34 goals across nine fixtures, headlined by a statement night in Bavaria where Bayern München ended Barcelona’s unbeaten start, and a hat-trick from Alessia Russo that turned a trip to Inter into a 6–1 rout. Here is every result, and the story each one told.',
       },
       { type: 'heading', text: 'The results' },
       {
