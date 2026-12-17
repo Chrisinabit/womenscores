@@ -46,6 +46,66 @@ export type Article = {
 
 const articles: Article[] = [
   {
+    slug: 'uwcl-round-up-december-16',
+    title: 'Russo Hat-Trick Fires Arsenal to Six, Bayern Stun Barcelona in Munich',
+    dek: 'Alessia Russo scored three as Arsenal won 6–1 at Inter, Bayern beat Barcelona 4–2 with a first-half blitz, and del Castillo’s brace sealed a 6–1 at Roma: every result from Tuesday’s UWCL night.',
+    kind: 'Round-up',
+    author: 'WomenLiveScores desk',
+    publishedAt: '2026-12-17',
+    competition: { label: 'UEFA Women’s Champions League', slug: 'uwcl' },
+    body: [
+      {
+        type: 'paragraph',
+        text: 'Tuesday night’s UEFA Women’s Champions League slate delivered 34 goals across nine fixtures, headlined by a statement night in Bavaria where Bayern München ended Barcelona’s unbeaten start, and a hat-trick from Alessia Russo that turned a trip to Inter into a 6–1 rout. Here is every result, and the story each one told.',
+      },
+      { type: 'heading', text: 'The results' },
+      {
+        type: 'list',
+        items: [
+          'OL Lyonnes 2–0 Häcken Women — Yohannes (6), Paralluelo (88).',
+          'Servette Chênois 0–1 Paris FC — Le Moguec (68).',
+          'Køge 3–3 SL Benfica Women — Sakabe (4), Carusa (54), Nadim (64, 69); Sabastine (23), Davidson (90+5).',
+          'Paris SG 1–0 Juventus Women — Kanjinga (37).',
+          'Inter Milano 1–6 Arsenal Women — Bugeja (64); Maanum (2), Stanway (13), Russo (20, 51, 69), Blackstenius (90+3).',
+          'OH Leuven 0–4 Chelsea Women — Thompson (17), Buchanan (24), Lasova (58), Sangita Brown (66).',
+          'Roma Women 1–6 Real Madrid Women — Corelli (87); Schröder (21), Caruso (28), del Castillo (58, 78), Cristóbal (63), Bruun (85).',
+          'FC Bayern München 4–2 Barcelona Women — Tanikawa (4), Bühl (6, 18), Imade (63); Guijarro (60), Pina (90+3).',
+          'Manchester City 3–0 Austria Wien Women — Shaw (19), Wamser (59), Fowler (90+2).',
+        ],
+      },
+      { type: 'heading', text: 'Bayern end Barcelona’s start with a first-half blitz' },
+      {
+        type: 'paragraph',
+        text: 'The headline fixture of the night went the way of neither side’s pre-match script. Momoko Tanikawa scored inside four minutes and Klara Bühl completed a brace either side of the quarter-hour mark, putting Bayern 3–0 up before Barcelona had found any rhythm. Patri Guijarro pulled one back after the hour and Clàudia Pina added a stoppage-time consolation, but Bühl’s opening eighteen minutes had decided it. It is the most convincing statement win of Bayern’s campaign and a warning to everyone still chasing the league-phase pace.',
+      },
+      { type: 'heading', text: 'Russo takes over in Milan' },
+      {
+        type: 'paragraph',
+        text: 'Arsenal’s trip to Inter became a procession after Frida Maanum’s second-minute strike and Georgia Stanway’s thirteenth-minute finish. Alessia Russo then settled the night with a hat-trick — 20th minute, 51st and 69th — before Emma Blackstenius added a stoppage-time insurance goal. Haley Bugeja’s 64th-minute reply for Inter was the only consolation for a side that offered almost no resistance to the competition’s most in-form attack.',
+      },
+      { type: 'heading', text: 'Real Madrid run riot in Rome' },
+      {
+        type: 'paragraph',
+        text: 'Six goals away at Roma, and Athenea del Castillo was the difference — scoring in the 58th and 78th minutes to complete her brace. Signe Bruun added the sixth deep into stoppage time after Alice Corelli had pulled one back for the hosts in the 87th minute. Sara Schröder and Arianna Caruso had already put the game beyond doubt before the break, and Real Madrid’s return to the UWCL is beginning to look like a genuine threat.',
+      },
+      { type: 'heading', text: 'Chelsea and Lyon keep the favourites on track' },
+      {
+        type: 'paragraph',
+        text: 'Chelsea made the trip to OH Leuven look routine, with Alyssa Thompson and Kadeisha Buchanan striking inside the opening twenty-five minutes and Nelly Lasova and Lola Sangita Brown adding second-half goals. OL Lyonnes were held longer than the scoreline suggests by Häcken, but Lily Yohannes’s sixth-minute opener and a Salma Paralluelo finish on 88 minutes saw the holders through. Paris FC edged Servette Chênois 1–0 through Anaële Le Moguec, Paris SG beat Juventus 1–0 thanks to Merveille Kanjinga’s 37th-minute goal, and Manchester City eased past Austria Wien 3–0 with Khadija Shaw, Carlotta Wamser and Mary Fowler on the scoresheet.',
+      },
+      { type: 'heading', text: 'Six-goal thriller in Copenhagen' },
+      {
+        type: 'paragraph',
+        text: 'The match of the night for neutrals was Køge’s 3–3 draw with Benfica. Nadim struck twice in five second-half minutes to put the hosts ahead, only for Chandra Davidson to level it deep into stoppage time — 90+5 — after Yukina Sakabe, Kyra Carusa and Flourish Sabastine had all found the net earlier.',
+      },
+      { type: 'heading', text: 'What to watch next' },
+      {
+        type: 'paragraph',
+        text: 'The league phase rolls on, and the run-in to the round of 16 gets decisive from here. Follow every fixture, live score, lineup and Player of the Match vote on our [Champions League](/competitions/uwcl) page, with kick-off times and where to watch in your region.',
+      },
+    ],
+  },
+  {
     slug: 'friday-round-up-december-11',
     title: 'Arsenal Ruthless at Goodison, Spurs Grab It Early and Bayern Run It to Five',
     dek: 'A third-minute winner at the other end, a four-goal second-half blitz in Merseyside and a statement night in Munich: Friday’s results, and what each of them changed.',
